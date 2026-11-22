@@ -6,15 +6,15 @@ local function shift(key)
 end
 
 local function setup(opts)
-    local consts = opts.consts
+    local apps = opts.apps
 
-    hl.bind(super("q"), hl.dsp.exec_cmd(consts.terminal))
+    hl.bind(super("q"), hl.dsp.exec_cmd(apps.terminal))
     hl.bind(super("c"), hl.dsp.window.close())
     hl.bind(super("m"), hl.dsp.exit())
 
-    hl.bind(super("e"), hl.dsp.exec_cmd(consts.fileManager))
-    hl.bind(super("space"), hl.dsp.exec_cmd(consts.menu))
-    hl.bind(super("return"), hl.dsp.exec_cmd(consts.terminal))
+    hl.bind(super("e"), hl.dsp.exec_cmd(apps.file_manager))
+    hl.bind(super("space"), hl.dsp.exec_cmd(apps.menu))
+    hl.bind(super("return"), hl.dsp.exec_cmd(apps.terminal))
     hl.bind(super(shift("s")), hl.dsp.exec_cmd([[grim -g "$(slurp -d)"]]))
     hl.bind(super("ALT + L"), hl.dsp.exec_cmd("hyprlock"))
 
@@ -102,7 +102,7 @@ local function setup(opts)
 
 
     return {
-        super = super
+        super = super,
     }
 end
 

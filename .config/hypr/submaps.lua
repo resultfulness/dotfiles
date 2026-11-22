@@ -1,7 +1,7 @@
 local function setup(opts)
-    local super = opts.binds.super
-    local animations = opts.animations
-    local consts = opts.consts
+    local apps = opts.apps
+    local super = opts.super
+    local windows_out_speed = opts.windows_out_speed
 
     hl.bind(super("s"), hl.dsp.submap("main"))
     hl.bind(super("semicolon"), hl.dsp.submap("main"))
@@ -30,7 +30,7 @@ local function setup(opts)
             hl.dispatch(dispatcher)
         end, {
             type = "oneshot",
-            timeout = animations.windowsOut_speed_ms,
+            timeout = windows_out_speed,
         })
     end
 
@@ -146,7 +146,7 @@ local function setup(opts)
     end)
 
     local exec_binds = {
-        { key = "w", cmd = consts.browser },
+        { key = "w", cmd = apps.browser },
         { key = "p", cmd = "prismlauncher" },
         { key = "s", cmd = "steam" },
         { key = "d", cmd = "discord&discover-overlay", desc = "discord" },
@@ -154,11 +154,11 @@ local function setup(opts)
         { key = "k", cmd = "keepassxc" },
         { key = "l", cmd = "libreoffice" },
         { key = "g", cmd = "gimp" },
-        { key = "m", cmd = consts.music },
-        { key = "v", cmd = consts.floatyTerminal .. " -e wiremix -v output -s extracompat", desc = "wiremix" },
+        { key = "m", cmd = apps.music },
+        { key = "v", cmd = apps.floaty_terminal .. " -e wiremix -v output -s extracompat", desc = "wiremix" },
         { key = "a", cmd = "anki" },
         { key = "z", cmd = "zathura" },
-        { key = "c", cmd = consts.floatyTerminal .. " -e python", desc = "calculator" },
+        { key = "c", cmd = apps.floaty_terminal .. " -e python", desc = "calculator" },
     }
 
     hl.define_submap("exec", "reset", function()

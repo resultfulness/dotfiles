@@ -2,10 +2,9 @@ local terminal = "alacritty"
 
 return {
     terminal = terminal,
-    floatyTerminal = terminal .. " --class float",
-    fileManager = terminal .. " -e yazi",
+    floaty_terminal = terminal .. " --class float",
+    file_manager = terminal .. " -e yazi",
     menu = "fuzzel",
     music = "strawberry",
     browser = "zen-browser",
-    cursorSize = 24,
 }

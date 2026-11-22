@@ -1,5 +1,5 @@
 local function setup(opts)
-    local consts = opts.consts
+    local cursor_size = opts.cursor_size
     hl.config({
         general = {
             gaps_in = 4,
@@ -31,8 +31,8 @@ local function setup(opts)
         },
     })
 
-    hl.env("XCURSOR_SIZE", consts.cursorSize)
-    hl.env("HYPRCURSOR_SIZE", consts.cursorSize)
+    hl.env("XCURSOR_SIZE", cursor_size)
+    hl.env("HYPRCURSOR_SIZE", cursor_size)
 end
 
 return {
