@@ -10,19 +10,14 @@ Singleton {
     readonly property int ellipsis: 50
     readonly property string ellipsis_chars: "..."
 
-    property MprisPlayer player: Mpris.players.values[0] ?? null
+    readonly property list<MprisPlayer> players:
+        Mpris.players.values.filter(p => !p.identity.startsWith("Mozilla"))
+    property MprisPlayer player: players[0] ?? null
 
     readonly property string icon: player?.isPlaying ? "" : ""
 
-    readonly property list<MprisPlayer> players: Mpris.players.values
-
     function get_text() {
-        let playerName = player.identity;
-        if (!player.trackArtist) {
-            return playerName;
-        }
-
-        let out = `${playerName}: ${icon} ${player.trackArtist} - ${player.trackTitle}`;
+        let out = `${icon} ${player.trackArtist} - ${player.trackTitle}`;
 
         return out.length > ellipsis
             ? out.slice(0, ellipsis - ellipsis_chars.length) + ellipsis_chars
@@ -30,9 +25,7 @@ Singleton {
     }
 
     function next_player() {
-        let nextid = players.findIndex(({
-                uniqueId
-            }) => uniqueId === player.uniqueId) + 1;
+        let nextid = players.findIndex(p => p.uniqueId === player.uniqueId) + 1;
         if (nextid >= players.length) {
             nextid = 0;
         }
@@ -40,9 +33,7 @@ Singleton {
     }
 
     function prev_player() {
-        let previd = players.findIndex(({
-                uniqueId
-            }) => uniqueId === player.uniqueId) - 1;
+        let previd = players.findIndex(p => p.uniqueId === player.uniqueId) - 1;
         if (previd < 0) {
             previd = players.length - 1;
         }
