@@ -16,7 +16,7 @@ local to_color = {
     "WhichKeyGroup",
 }
 
-local purple = { dark = "#a790d5", light = "#7d30a5" }
+local pink = { dark = "#e26f8f", light = "#f90d6a"}
 
 local function update_hl(group, settings)
     vim.api.nvim_set_hl(
@@ -32,7 +32,7 @@ local function hi_override()
     end
 
     for _, group in ipairs(to_color) do
-        update_hl(group, { fg = purple[vim.o.background] })
+        update_hl(group, { fg = pink[vim.o.background] })
     end
 end
 hi_override()

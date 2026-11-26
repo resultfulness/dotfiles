@@ -43,8 +43,6 @@ local function setup(opts)
     hl.bind(super(shift("k")), hl.dsp.window.move({ direction = "up" }))
     hl.bind(super(shift("j")), hl.dsp.window.move({ direction = "down" }))
 
-    hl.bind(super("tab"), hl.dsp.focus({ last = true }))
-
     hl.bind(super("f1"), hl.dsp.exec_cmd("killall -SIGUSR2 waybar"))
     hl.bind(super("f2"), hl.dsp.exec_cmd("killall quickshell && quickshell"))
 
@@ -99,7 +97,6 @@ local function setup(opts)
     hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
     hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
     hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-
 
     return {
         super = super,

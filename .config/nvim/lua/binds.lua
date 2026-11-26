@@ -30,6 +30,7 @@ local function setup(opts)
     keymap("<leader>cf", plugins.conform.format, "format file")
     keymap("<leader>cc", plugins["compile-mode"].compile, "compile")
     keymap("<leader>cr", plugins["compile-mode"].recompile, "recompile")
+    keymap("<leader>cs", ":!sort<cr>", "sort selection alphabetically", "x")
 
     keymap("<leader>i", vim.cmd.Inspect, "inspect")
 

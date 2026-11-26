@@ -6,10 +6,10 @@ local settings = {
 require("monitors")
 require("input")
 require("style").setup({ cursor_size = settings.cursor_size })
-require("layout")
 require("rules")
 
 local binds = require("binds").setup({ apps = apps })
+require("layouts")
 local animations = require("animations")
 
 require("submaps").setup({

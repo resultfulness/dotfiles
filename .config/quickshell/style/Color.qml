@@ -12,5 +12,5 @@ Singleton {
     readonly property string uhoh: "#cccccc"
     readonly property string border: "#4a4a4a"
     readonly property string yellow: "#dbbc7f"
-    readonly property string purple: "#a790d5"
+    readonly property string pink: "#e26f8f"
 }

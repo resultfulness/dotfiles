@@ -48,6 +48,14 @@ local function setup(opts)
             reset()
         end, { description = "color picker" })
 
+        hl.bind("t", function()
+            local monitor = hl.get_active_monitor()
+            if monitor ~= nil then
+                local scale = monitor.scale == 1 and 1.6 or 1
+                hl.monitor({ output = monitor.name, scale = scale })
+            end
+        end, { description = "toggle scale" })
+
         hl.bind("backspace", hl.dsp.submap("reset"))
         hl.bind("escape", hl.dsp.submap("reset"))
     end)
@@ -55,14 +63,13 @@ local function setup(opts)
     hl.define_submap("resize", function()
         local resizeamt = 100
 
-    -- stylua: ignore
-    hl.bind("l", hl.dsp.window.resize({ x = resizeamt, y = 0, relative = true }), { repeating = true, description = "right" })
-    -- stylua: ignore
-    hl.bind("h", hl.dsp.window.resize({ x = -resizeamt, y = 0, relative = true }), { repeating = true, description = "left" })
-    -- stylua: ignore
-    hl.bind("k", hl.dsp.window.resize({ x = 0, y = resizeamt, relative = true }), { repeating = true, description = "up" })
-    -- stylua: ignore
-    hl.bind("j", hl.dsp.window.resize({ x = 0, y = -resizeamt, relative = true }), { repeating = true, description = "down" })
+        -- stylua: ignore
+        do
+            hl.bind("l", hl.dsp.window.resize({ x = resizeamt, y = 0, relative = true }), { repeating = true, description = "right" })
+            hl.bind("h", hl.dsp.window.resize({ x = -resizeamt, y = 0, relative = true }), { repeating = true, description = "left" })
+            hl.bind("k", hl.dsp.window.resize({ x = 0, y = resizeamt, relative = true }), { repeating = true, description = "up" })
+            hl.bind("j", hl.dsp.window.resize({ x = 0, y = -resizeamt, relative = true }), { repeating = true, description = "down" })
+        end
 
         bind_exec(
             "m",
@@ -150,19 +157,18 @@ local function setup(opts)
         { key = "p", cmd = "prismlauncher" },
         { key = "s", cmd = "steam" },
         { key = "d", cmd = "discord&discover-overlay", desc = "discord" },
-        { key = "n", cmd = "sunshine" },
         { key = "k", cmd = "keepassxc" },
         { key = "l", cmd = "libreoffice" },
         { key = "g", cmd = "gimp" },
         { key = "m", cmd = apps.music },
-        { key = "v", cmd = apps.floaty_terminal .. " -e wiremix -v output -s extracompat", desc = "wiremix" },
+        { key = "v", cmd = apps.floaty_terminal_run("wiremix -v output -s extracompat"), desc = "wiremix" },
         { key = "a", cmd = "anki" },
         { key = "z", cmd = "zathura" },
-        { key = "c", cmd = apps.floaty_terminal .. " -e python", desc = "calculator" },
+        { key = "c", cmd = apps.floaty_terminal_run("python"), desc = "calculator" },
     }
 
     hl.define_submap("exec", "reset", function()
-        for _, bind in pairs(exec_binds) do
+        for _, bind in ipairs(exec_binds) do
             bind_exec(bind.key, bind.cmd, bind.desc or bind.cmd)
         end
 

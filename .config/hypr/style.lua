@@ -8,7 +8,7 @@ local function setup(opts)
             border_size = 4,
 
             col = {
-                active_border = "rgb(a790d5)",
+                active_border = "rgb(e26f8f)",
                 inactive_border = "rgb(4a4a4a)",
             },
         },

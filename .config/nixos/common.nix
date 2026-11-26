@@ -3,6 +3,10 @@
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.nix-ld.enable = true;
+  programs.nh = {
+    enable = true;
+    flake = "/home/alice/.config/nixos";
+  };
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
