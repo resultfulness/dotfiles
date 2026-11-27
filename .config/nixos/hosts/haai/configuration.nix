@@ -1,6 +1,4 @@
-{ config, lib, pkgs, ... }:
-
-{
+{...}: {
   imports = [ ./hardware-configuration.nix ];
 
   networking.hostName = "haai";
@@ -22,8 +20,6 @@
     DNS = [ "10.69.42.1" ];
     Domains = [ "lancat" ];
   };
-
-  users.users.alice.extraGroups = [ "networkmanager" ];
 
   hardware.graphics.enable = true;
   hardware.bluetooth.enable = true;

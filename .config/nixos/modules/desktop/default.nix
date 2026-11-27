@@ -1,0 +1,59 @@
+{
+  pkgs,
+  inputs,
+  ...
+}: {
+  imports = [
+    ./audio.nix
+  ];
+
+  programs.hyprland.enable = true;
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.comic-shanns-mono
+    nerd-fonts.noto
+  ];
+
+  environment.systemPackages = with pkgs; let
+    zen-browser = inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  in [
+    adwaita-icon-theme
+    alacritty-graphics
+    awww
+    mako
+    fuzzel
+    quickshell
+    socat
+    libnotify
+    wl-clipboard
+    hyprlock
+    hyprpicker
+    grim
+    slurp
+    satty
+    sunsetr
+    strawberry
+    file-roller
+    keepassxc
+    libreoffice-qt
+    hunspell
+    hunspellDicts.pl_PL
+    moonlight-qt
+    mpv
+    nsxiv
+    unstable.signal-desktop
+    tenacity
+    zathura
+    anki
+    zen-browser
+    (writeScriptBin "zen-browser" ''${zen-browser}/bin/zen-beta "$@"'')
+    discord
+    discover-overlay
+    yazi
+    dragon-drop
+    wiremix
+    brightnessctl
+    playerctl
+    xdg-utils
+  ];
+}
