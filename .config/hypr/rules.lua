@@ -49,3 +49,10 @@ hl.window_rule({
     match = { class = "yad" },
     float = true,
 })
+
+hl.window_rule({
+    name = "tiny-otter",
+    match = { class = "otter" },
+    float = true,
+    size = { 480, 280 },
+})

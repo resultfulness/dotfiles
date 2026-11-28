@@ -1,0 +1,154 @@
+
+
+#   ██████╗ ████████╗████████╗███████╗██████╗                         
+#  ██╔═══██╗╚══██╔══╝╚══██╔══╝██╔════╝██╔══██╗                        
+#  ██║   ██║   ██║      ██║   █████╗  ██████╔╝█████╗                  
+#  ██║   ██║   ██║      ██║   ██╔══╝  ██╔══██╗╚════╝                  
+#  ╚██████╔╝   ██║      ██║   ███████╗██║  ██║                        
+#   ╚═════╝    ╚═╝      ╚═╝   ╚══════╝╚═╝  ╚═╝                        
+#  ██╗      █████╗ ██╗   ██╗███╗   ██╗ ██████╗██╗  ██╗███████╗██████╗ 
+#  ██║     ██╔══██╗██║   ██║████╗  ██║██╔════╝██║  ██║██╔════╝██╔══██╗
+#  ██║     ███████║██║   ██║██╔██╗ ██║██║     ███████║█████╗  ██████╔╝
+#  ██║     ██╔══██║██║   ██║██║╚██╗██║██║     ██╔══██║██╔══╝  ██╔══██╗
+#  ███████╗██║  ██║╚██████╔╝██║ ╚████║╚██████╗██║  ██║███████╗██║  ██║
+#  ╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+
+# Terminal shell script launcher, written in rust
+# Source Code: https://github.com/kuokuo123/otter-launcher
+
+# Recommended to be used in companion with fsel or sway-launcher-desktop to launch desktop applications
+
+
+[general]
+height = 11 # the total lines that otter-launcher should occupy; 0 to be fullscreen
+empty_module = "app" # module to run with an empty prompt
+default_module = "" # module to run when no module is matched
+alternative_module = "" # module to run with alt+enter
+control_module = "" # module to run with ctrl+enter
+exec_cmd = "sh -c" # your chosen shell, eg. "zsh -c" for zsh
+vi_mode = false # true for vi keybinds, false emacs keybinds
+cheatsheet_entry = "?" # the key to show configured modules
+cheatsheet_viewer = "less -R; clear" # command to show cheatsheet; through piping stdout
+external_editor = "nvim" # ctrl+x ctrl+e (or v in vi normal mode)
+
+
+[interface]
+# options for the layout
+padding = [1, 1, 1, 1] # pad with columns/lines, [top, right, down, left]
+# use three quotes to write longer codes; ANSI color codes and shell expansion are allowed
+header = "\x1b[1;38;2;226;111;143m$USER@$HOSTNAME :3\x1b[0m"
+# available colors: https://docs.rs/ratatui/latest/ratatui/prelude/enum.Color.html
+header_color = "magenta"
+# options for input field
+prompt_sign = "> "
+prompt_sign_color = "magenta"
+placeholder = "find stuff..."
+placeholder_color = "darkgray"
+# options for selectable suggestions
+suggestion_mode = "list" # available options: list, hint
+suggestion_position = "bottom" # to the input field; options: top, bottom
+prefix_color = "magenta"
+prefix_padding = 3 # pad with spaces to have uniformed width
+description_color = "reset"
+selection_prefix = "▌" # shown for the selected
+selection_prefix_color = "magenta"
+inverse_selection = true # highlight the selected
+list_prefix = " " # shown for the not selected
+list_prefix_color = "reset"
+indicator_args = "" # shown for modules taking arguments
+indicator_bare = "" # for those not taking arguments
+indicator_color = "red"
+scrollbar = false
+# options for separator
+separator = true # draw a line between intput field and suggestion list; only affect list mode
+separator_label = ""
+separator_color = "darkgray"
+
+
+[image]
+format = "sixel" # graphics protocols to use; options: kitty, sixel, iterm2, symbol
+path = "~/pictures/cats/we_just_dont_know.gif" # path to the image file
+width = 20 # the size of image; count columns for horizontal layout, lines for vertical layout
+position = "left" # image placement; options: left, right, top, bottom
+padding = [0, 0, 0, 0] # [top, right, down, left]
+
+
+# modules are defined as followed
+[[modules]]
+description = "duck it"
+prefix = "sea"
+cmd = "xdg-open https://www.duckduckgo.com/?q='{}'"
+# if with_argument is true, {} in cmd will be replaced with user input. if not explicitly set, taken as false.
+with_argument = true
+# url_encode should be true when calling webpages; this ensures special characters in url being readable to browsers; taken as false if not explicitly set
+url_encode = true
+# run cmd in a forked shell as opposed to as a child process (simply by prepending setsid -f to the configured cmd); useful for launching gui programs; taken as false if not explicitly set
+unbind_proc = true
+
+[[modules]]
+description = "desktop programs"
+prefix = "app"
+cmd = "fsel -d"
+
+[[modules]]
+description = "run commands"
+prefix = "sh"
+cmd = """
+$(printf $TERM | sed 's/xterm-//g') -e sh -c "{}"
+"""
+with_argument = true
+unbind_proc = true
+
+[[modules]]
+description = "search archwiki"
+prefix = "aw"
+cmd = "xdg-open https://wiki.archlinux.org/index.php?search='{}'"
+with_argument = true
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "nixpkgs"
+prefix = "nix"
+cmd = "xdg-open https://search.nixos.org/packages?query='{}'"
+with_argument = true
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "search nixos wiki"
+prefix = "nw"
+cmd = "xdg-open https://wiki.nixos.org/w/index.php?search='{}'"
+with_argument = true
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "cambridge dict"
+prefix = "dc"
+cmd = "xdg-open 'https://dictionary.cambridge.org/dictionary/english/{}'"
+with_argument = true
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "projects"
+prefix = "pro"
+cmd = """
+setsid -f alacritty --working-directory $(fd '' "$HOME/projects" --exact-depth 1 | fzf)
+"""
+
+[[modules]]
+description = "color info"
+prefix = "hex"
+cmd = "xdg-open 'https://www.colorhexa.com/{}'"
+with_argument = true
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "edit dotfiles"
+prefix = "con"
+cmd = """
+setsid -f alacritty --working-directory "$HOME/.config/dotfiles" -e nvim .
+"""

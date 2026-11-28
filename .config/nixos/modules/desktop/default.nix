@@ -5,9 +5,11 @@
 }: {
   imports = [
     ./audio.nix
+    inputs.otter-launcher.nixosModules.default 
   ];
 
   programs.hyprland.enable = true;
+  programs.otter-launcher.enable = true;
 
   fonts.packages = with pkgs; [
     nerd-fonts.comic-shanns-mono
@@ -21,7 +23,7 @@
     alacritty-graphics
     awww
     mako
-    fuzzel
+    fsel
     quickshell
     socat
     libnotify

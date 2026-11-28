@@ -7,15 +7,16 @@ require("monitors")
 require("input")
 require("style").setup({ cursor_size = settings.cursor_size })
 require("rules")
-
-local binds = require("binds").setup({ apps = apps })
 require("layouts")
-local animations = require("animations")
 
-require("submaps").setup({
+local animations = require("animations")
+local spacekeys = require("spacekeys").setup({
     apps = apps,
-    super = binds.super,
     windows_out_speed = animations.windowsOut_speed_ms,
+})
+require("binds").setup({
+    apps = apps,
+    spacekeys = spacekeys,
 })
 
 hl.on("hyprland.start", function()

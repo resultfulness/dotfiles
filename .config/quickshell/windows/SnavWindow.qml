@@ -12,8 +12,14 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "snav"
 
-    anchors.top: true
-    margins.top: 32
+    anchors {
+        bottom: true
+        right: true
+    }
+    margins {
+        bottom: 32
+        right: 32
+    }
 
     implicitWidth: snav_box.width
     implicitHeight: snav_box.height

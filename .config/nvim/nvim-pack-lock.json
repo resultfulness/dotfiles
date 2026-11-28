@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "align.nvim": {
+      "rev": "12ed24b34df81d57e777fea5a535611bab10a620",
+      "src": "https://github.com/Vonr/align.nvim"
+    },
     "baleia.nvim": {
       "rev": "14c279cc7241d97585f8000dfd7dcdbca9fb4458",
       "src": "https://github.com/m00qek/baleia.nvim"

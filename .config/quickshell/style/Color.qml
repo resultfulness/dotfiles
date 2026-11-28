@@ -10,7 +10,6 @@ Singleton {
     readonly property string shadow: "#000000"
     readonly property string muted: "#545454"
     readonly property string uhoh: "#cccccc"
-    readonly property string border: "#4a4a4a"
-    readonly property string yellow: "#dbbc7f"
     readonly property string pink: "#e26f8f"
+    readonly property string border: pink
 }

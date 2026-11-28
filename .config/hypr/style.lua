@@ -35,6 +35,4 @@ local function setup(opts)
     hl.env("HYPRCURSOR_SIZE", cursor_size)
 end
 
-return {
-    setup = setup,
-}
+return { setup = setup }

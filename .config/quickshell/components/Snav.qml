@@ -78,7 +78,7 @@ WrapperRectangle {
                     text: modelData.description
                     font.pointSize: root.pointSize
 
-                    color: modelData.description.startsWith("+") ? Color.yellow : Color.foreground
+                    color: modelData.description.startsWith("+") ? Color.pink : Color.foreground
                 }
             }
         }
