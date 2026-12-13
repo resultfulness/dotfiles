@@ -6,9 +6,6 @@ HISTSIZE= HISTFILESIZE=
 alias grep='rg'
 alias ls='ls --color=auto'
 
-alias ecfg='cd ~/.config/dotfiles && nvim .'
-alias ta='tmux attach'
-alias n='nvim .'
 alias venv='source .venv/bin/activate || source venv/bin/activate'
 
 function y() {

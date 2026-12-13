@@ -21,6 +21,6 @@ require("binds").setup({
 
 hl.on("hyprland.start", function()
     hl.exec_cmd(apps.terminal)
-    hl.exec_cmd("quickshell & awww-daemon & sunsetr & sunshine")
+    hl.exec_cmd("quickshell & awww-daemon & sunsetr")
     hl.exec_cmd("hyprctl setcursor Adwaita " .. settings.cursor_size)
 end)

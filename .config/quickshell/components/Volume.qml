@@ -34,7 +34,7 @@ WrapperMouseArea {
             id: volume_label
 
             text: `${Audio.sinkVolume} @ ${Audio.sinkName}`
-            color: !Audio.sinkMuted ? Color.foreground : Color.muted
+            color: !Audio.sinkMuted ? Colors.foreground : Colors.muted
             font.strikeout: Audio.sinkMuted
         }
     }

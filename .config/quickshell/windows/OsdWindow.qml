@@ -40,10 +40,10 @@ Item {
                 id: box
                 anchors.fill: parent
                 radius: 4
-                color: Color.background
+                color: Colors.background
 
                 border {
-                    color: Color.border
+                    color: Colors.border
                     width: 4
                 }
                 margin: 8
@@ -52,7 +52,7 @@ Item {
                     spacing: 8
                     StyledText {
                         text: Audio.sinkName
-                        color: !Audio.sinkMuted ? Color.foreground : Color.muted
+                        color: !Audio.sinkMuted ? Colors.foreground : Colors.muted
                         font.strikeout: Audio.sinkMuted
                     }
 
@@ -68,7 +68,7 @@ Item {
                                 bottom: parent.bottom
                             }
                             radius: 4
-                            color: !Audio.sinkMuted ? Color.foreground : Color.muted
+                            color: !Audio.sinkMuted ? Colors.foreground : Colors.muted
 
                             implicitWidth: parent.width * Audio.sinkVolume
 

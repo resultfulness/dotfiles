@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "align.nvim": {
-      "rev": "12ed24b34df81d57e777fea5a535611bab10a620",
-      "src": "https://github.com/Vonr/align.nvim"
-    },
     "baleia.nvim": {
       "rev": "14c279cc7241d97585f8000dfd7dcdbca9fb4458",
       "src": "https://github.com/m00qek/baleia.nvim"
@@ -13,6 +9,10 @@
       "src": "https://github.com/saghen/blink.cmp",
       "version": "1.0.0 - 2.0.0"
     },
+    "colorbuddy.nvim": {
+      "rev": "8b968581e5c19d22a861d5f3fe5dbd83394fa681",
+      "src": "https://github.com/tjdevries/colorbuddy.nvim"
+    },
     "compile-mode.nvim": {
       "rev": "c3d4df990c1c2a3add925379eed482df437d065d",
       "src": "https://github.com/ej-shafran/compile-mode.nvim"
@@ -20,10 +20,6 @@
     "conform.nvim": {
       "rev": "016802de402556da54c36bd7359b441266b01cdd",
       "src": "https://github.com/stevearc/conform.nvim"
-    },
-    "e-ink.nvim": {
-      "rev": "a0f003a0c6e2952abd9b73ef89d56c65e6c46f00",
-      "src": "https://github.com/e-ink-colorscheme/e-ink.nvim"
     },
     "fidget.nvim": {
       "rev": "9e0201673e08e997e7cf52afca5565c70bd117f3",
@@ -40,6 +36,10 @@
     "lualine.nvim": {
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim"
+    },
+    "noirbuddy.nvim": {
+      "rev": "a80a564008ad73c9925bba87c4680859394bcddf",
+      "src": "https://github.com/jesseleite/noirbuddy.nvim"
     },
     "nvim-autopairs": {
       "rev": "3172f40c16563db871a58f20d205c710ad782311",

@@ -9,5 +9,5 @@ size = 14.0
 family = "ComicShannsMono Nerd Font"
 
 [colors.primary]
-background = "#333333"
-foreground = "#C2C2C2"
+background = "#121212"
+foreground = "#ffffff"

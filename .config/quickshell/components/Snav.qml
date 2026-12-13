@@ -10,13 +10,13 @@ import qs.services
 WrapperRectangle {
     id: root
 
-    color: Color.background
+    color: Colors.background
     margin: 16
     radius: 4
     readonly property int pointSize: 14
 
     border {
-        color: Color.border
+        color: Colors.border
         width: 4
     }
 
@@ -78,7 +78,7 @@ WrapperRectangle {
                     text: modelData.description
                     font.pointSize: root.pointSize
 
-                    color: modelData.description.startsWith("+") ? Color.pink : Color.foreground
+                    color: modelData.description.startsWith("+") ? Colors.pink : Colors.foreground
                 }
             }
         }

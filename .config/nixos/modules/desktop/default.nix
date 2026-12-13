@@ -43,7 +43,7 @@
     moonlight-qt
     mpv
     nsxiv
-    unstable.signal-desktop
+    signal-desktop
     tenacity
     zathura
     anki

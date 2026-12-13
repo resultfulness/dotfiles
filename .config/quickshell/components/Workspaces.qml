@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Hyprland
 import Quickshell.Widgets
 
+import qs.services
 import qs.style
 
 WrapperMouseArea {
@@ -17,16 +18,16 @@ WrapperMouseArea {
         spacing: 4
 
         Repeater {
-            model: Hyprland.workspaces
+            model: Niri.workspaces
 
             WrapperMouseArea {
                 id: box
 
                 required property int index
-                required property HyprlandWorkspace modelData
-                readonly property HyprlandWorkspace workspace: modelData
+                required property var modelData
+                readonly property var workspace: modelData
 
-                onPressed: workspace.activate()
+                onPressed: Niri.goto_workspace(workspace.id)
                 cursorShape: Qt.PointingHandCursor
 
                 Behavior on Layout.preferredWidth {
@@ -41,10 +42,10 @@ WrapperMouseArea {
                 readonly property int unfocusedWidth: workspace_id.width + labelMargin * 2
                 readonly property int focusedWidth: workspace_id.width + workspace_label.width + labelSpacing + labelMargin * 2
 
-                Layout.preferredWidth: workspace.focused ? focusedWidth : unfocusedWidth
+                Layout.preferredWidth: workspace.is_focused ? focusedWidth : unfocusedWidth
 
                 ClippingWrapperRectangle {
-                    color: box.workspace.focused ? Color.pink : Color.muted
+                    color: box.workspace.is_focused ? Colors.primary : Colors.surface
                     margin: 2
                     radius: 4
                     leftMargin: box.labelMargin
@@ -56,14 +57,14 @@ WrapperMouseArea {
                         StyledText {
                             id: workspace_id
                             text: box.workspace.id
-                            color: box.workspace.focused ? Color.muted : Color.foreground
-                            font.weight: box.workspace.focused ? 600 : 400
+                            color: box.workspace.is_focused ? Colors.surface : Colors.foreground
+                            font.weight: box.workspace.is_focused ? 600 : 400
                         }
                         StyledText {
                             id: workspace_label
                             text: box.workspace.name
-                            color: box.workspace.focused ? Color.muted : Color.foreground
-                            font.weight: box.workspace.focused ? 600 : 400
+                            color: box.workspace.is_focused ? Colors.surface : Colors.foreground
+                            font.weight: box.workspace.is_focused ? 600 : 400
                         }
                     }
                 }

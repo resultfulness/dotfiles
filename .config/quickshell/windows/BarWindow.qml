@@ -27,7 +27,7 @@ PanelWindow {
 
     WrapperRectangle {
         id: box
-        color: Color.background
+        color: Colors.background
         anchors.left: parent.left
         anchors.right: parent.right
 

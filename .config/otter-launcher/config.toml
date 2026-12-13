@@ -93,11 +93,22 @@ cmd = "fsel -d"
 [[modules]]
 description = "run commands"
 prefix = "sh"
-cmd = """
-$(printf $TERM | sed 's/xterm-//g') -e sh -c "{}"
-"""
+cmd = "alacritty -e sh -c '{}'"
 with_argument = true
 unbind_proc = true
+
+[[modules]]
+description = "run detached"
+prefix = "run"
+cmd = "sh -c '{}'"
+with_argument = true
+unbind_proc = true
+
+[[modules]]
+description = "kill by name"
+prefix = "kill"
+cmd = "kill $(pgrep '{}')"
+with_argument = true
 
 [[modules]]
 description = "search archwiki"
@@ -111,6 +122,14 @@ unbind_proc = true
 description = "nixpkgs"
 prefix = "nix"
 cmd = "xdg-open https://search.nixos.org/packages?query='{}'"
+with_argument = true
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "nixos options"
+prefix = "nixopts"
+cmd = "xdg-open https://search.nixos.org/options?query='{}'"
 with_argument = true
 url_encode = true
 unbind_proc = true

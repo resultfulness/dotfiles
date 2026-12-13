@@ -15,6 +15,6 @@ Item {
         text: parent.text
         font.family: Fonts.fontIcon
         font.pointSize: Fonts.fontIconSize
-        color: Color.foreground
+        color: Colors.foreground
     }
 }

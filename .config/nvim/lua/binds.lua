@@ -47,17 +47,6 @@ local function setup(opts)
 
     keymap("<leader>gs", telescope.builtin.git_status, "git status")
 
-    keymap(
-        "<leader>td",
-        plugins.colorscheme.toggle_dark_mode,
-        "toggle dark/light mode"
-    )
-    keymap(
-        "<leader>tt",
-        plugins.colorscheme.toggle_transparency,
-        "toggle background transparency"
-    )
-
     vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup(
             "lsp-attach-binds",
