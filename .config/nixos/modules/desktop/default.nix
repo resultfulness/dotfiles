@@ -57,5 +57,18 @@
     brightnessctl
     playerctl
     xdg-utils
+
+    eww
+    way-edges
+    wlr-which-key
+    xwayland-satellite
   ];
+
+  programs.niri.enable = true;
+  programs.sway = {
+    enable = true;
+    package = pkgs.swayfx;
+    wrapperFeatures.gtk = true;
+    extraPackages = [];
+  };
 }
